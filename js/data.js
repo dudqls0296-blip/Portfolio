@@ -228,7 +228,7 @@ window.PORTFOLIO = {
     {
       id: 'press-room',
       badges: ['총학생회 언론부', '웹 프레젠테이션'],
-      stack: 'HTML · CSS · JavaScript',
+      stack: 'Three.js · GSAP',
       number: '04',
       type: 'WEB DESIGN',
       title: '한 권의 기록',
@@ -238,8 +238,8 @@ window.PORTFOLIO = {
       summary: '인덕대학교 총학생회 언론부의 연말 잡지를 소개하는 3D 웹 프레젠테이션.',
       role: 'PLANNING · WEB DESIGN · DEVELOPMENT',
       tags: ['WEB DESIGN', 'PRESENTATION', 'EDITORIAL', '3D WEB'],
-      cover: 'assets/images/projects/press-room/thumbnail.jpg',   // 포트폴리오용 썸네일 그래픽
-      coverAlt: '한 권의 기록 — 인덕대학교 총학생회 언론부 연말 잡지 썸네일',
+      cover: 'assets/images/projects/press-room/thumbnail.jpg',   // 사이트 첫 장면(3D 책상) 캡처
+      coverAlt: '한 권의 기록 첫 화면 — 나무 책상 위 원고지, 카메라, 사진이 놓인 3D 장면',
       thumb: 'assets/images/projects/press-room/thumbnail.jpg',
       video: '',
 
@@ -264,11 +264,14 @@ window.PORTFOLIO = {
         { title: '웹 디자인', text: '매거진 브랜드 톤의 레이아웃 · 타이포그래피 설계' },
         { title: '구현', text: '좌우 페이지 넘김 인터랙션과 반응형 웹 구현, GitHub Pages 배포' }
       ],
-      tools: ['HTML', 'CSS', 'JavaScript', 'GitHub Pages'],
+      tools: ['Three.js', 'GSAP', 'HTML', 'CSS', 'JavaScript', 'GitHub Pages'],
       process: [],                                // TODO
       result:
         'GitHub Pages로 배포해 발표 현장과 모바일에서 바로 열어볼 수 있는 웹 프레젠테이션으로 완성했습니다.',
-      gallery: [],                                // TODO: 페이지별 캡처 추가
+      gallery: [
+        { src: 'assets/images/projects/press-room/thumbnail.jpg', caption: 'PAGE 01 — 3D 작업실 책상 위에서 시작하는 첫 장면' },
+        { src: 'assets/images/projects/press-room/key-graphic.jpg', caption: '포트폴리오용 키 그래픽' }
+      ],
       links: [
         { label: '사이트 바로가기', url: 'https://dudqls0296-blip.github.io/--------/', primary: true },
         { label: 'GITHUB', url: 'https://github.com/dudqls0296-blip/--------' }
