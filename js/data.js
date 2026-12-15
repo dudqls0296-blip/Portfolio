@@ -19,7 +19,7 @@ window.PORTFOLIO = {
      --------------------------------------------------------------------- */
   contact: {
     name: 'KIM YOUNGBIN',
-    email: '',                       // TODO: 'name@example.com' 형식으로 입력
+    email: 'tndudtjs0296@naver.com',
     socials: [
       { label: 'GITHUB',    url: 'https://github.com/dudqls0296-blip' },
       { label: 'INSTAGRAM', url: '' },   // TODO
@@ -330,7 +330,7 @@ window.PORTFOLIO = {
      EXPERIENCE — 연도(year)와 성과(achievements)를 채워주세요.
      --------------------------------------------------------------------- */
   experience: [
-    { year: '', title: 'STUDENT LEADERSHIP', org: '인덕대학교 게임 & VR 콘텐츠 디자인학과', desc: '학과 학생자치 활동 및 조직 운영 경험.', achievements: [] },
+    { year: '', title: 'STUDENT LEADERSHIP', org: '인덕대학교 게임 & VR 콘텐츠 디자인학과 · 학회장', desc: '학과 학회장으로서 학생자치 활동을 이끌고 조직을 운영했습니다.', achievements: [] },
     { year: '', title: 'PRESS DEPARTMENT', org: '인덕대학교 총학생회', desc: '총학생회 언론부장 활동.', achievements: [] },
     { year: '', title: 'MAGAZINE & CONTENT', org: '', desc: '매거진 기획 및 콘텐츠 제작.', achievements: [] },
     { year: '', title: 'PROJECT MANAGEMENT', org: '', desc: '프로젝트 기획, 일정 관리, 협업 및 커뮤니케이션.', achievements: [] }
