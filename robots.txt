@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dudqls0296-blip.github.io/Portfolio/sitemap.xml
