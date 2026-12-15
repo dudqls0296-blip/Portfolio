@@ -31,13 +31,20 @@ window.PORTFOLIO = {
 
   /* ---------------------------------------------------------------------
      SELECTED WORKS
-     - featured: true 인 프로젝트가 메인 영역에서 가장 크게 표시됩니다.
-     - 상세 페이지 주소: project.html?id=<id>
+     - draft: true 인 작품은 사이트에 표시되지 않습니다 (준비 중인 작품용).
+     - badges: 카드 위에 보이는 짧은 태그 / stack: 카드에 보이는 주요 도구
+     - 새 작품은 아래 배열에 항목을 하나 복사해 추가하면 카드가 자동으로 생깁니다.
+     - 모든 카드는 16:9 비율로 통일됩니다. 썸네일은 16:9(예: 1600×900) 이미지를 권장합니다.
+     - type 값으로 필터 버튼이 자동 생성됩니다.
+     - 카드를 누르면 요약 패널, 패널의 버튼으로 상세 페이지(project.html?id=<id>)
      --------------------------------------------------------------------- */
   projects: [
     {
       id: 'ashen-throne',
+      badges: ['졸업작품', '총괄 개발'],   // 카드에 표시되는 짧은 태그
+      stack: 'Unity 6 HDRP · C#',                 // 카드에 표시되는 주요 도구
       number: '01',
+      type: 'GAME',          // 작업 영역 필터 이름 (GAME / WEB / 3D / DESIGN 등 자유롭게)
       featured: true,
       title: 'ASHEN THRONE',
       titleKr: '잿빛 왕좌',
@@ -46,11 +53,12 @@ window.PORTFOLIO = {
       summary: 'Unity 기반 다크 판타지 3D 보스 액션 게임.',
       role: 'LEAD GAME DEVELOPER & DESIGNER',
       tags: ['GAME DESIGN', 'WORLD BUILDING', 'CHARACTER & BOSS', '3D ASSET', 'UNITY', 'IN-GAME UI', 'TRAILER'],
-      cover: 'assets/images/projects/ashen-throne/wanderer.jpg',
-      coverAlt: 'ASHEN THRONE 주인공 방랑 기사 3D 모델 렌더',
-      thumb: 'assets/images/projects/ashen-throne/boss-knight-of-the-abyss.jpg',
+      cover: 'assets/images/projects/ashen-throne/thumbnail.jpg',
+      coverAlt: 'ASHEN THRONE 썸네일 — 모닥불 앞에 앉은 방랑 기사',
+      // 대표 썸네일 (16:9). 더 큰 원본이 있으면 같은 이름으로 덮어쓰세요.
+      thumb: 'assets/images/projects/ashen-throne/thumbnail.jpg',
       video: 'assets/video/ashen-throne-trailer.mp4',
-      videoPoster: 'assets/images/projects/ashen-throne/key-visual-valdenmoor.jpg',
+      videoPoster: 'assets/images/projects/ashen-throne/thumbnail.jpg',
 
       // 상세 페이지 맨 위 "한눈에 보기" — 짧게 3~4줄
       facts: [
@@ -90,6 +98,7 @@ window.PORTFOLIO = {
       result:
         'Windows PC용 플레이어블 데모와 시네마틱 트레일러, 공식 프로모션 웹사이트로 완성했습니다. 12패턴 2페이즈 보스전, 패리·가드·스태미나 기반의 전투 시스템, 페이즈 연동 오디오를 갖춘 한 편의 완결된 보스 액션 경험입니다.',
       gallery: [
+        { src: 'assets/images/projects/ashen-throne/wanderer.jpg', caption: 'THE WANDERER — 주인공 3D 모델' },
         { src: 'assets/images/projects/ashen-throne/boss-knight-of-the-abyss.jpg', caption: 'THE KNIGHT OF THE ABYSS — 보스 3D 모델' },
         { src: 'assets/images/projects/ashen-throne/gameplay-combat.jpg', caption: 'IN-GAME — 보스전 전투와 HUD' },
         { src: 'assets/images/projects/ashen-throne/gameplay-explore.jpg', caption: 'IN-GAME — 성채 회랑 탐험' },
@@ -104,8 +113,61 @@ window.PORTFOLIO = {
     },
 
     {
-      id: 'dodo',
+      id: 'legend-sword-100',
+      badges: ['Steam 출시', '팀 프로젝트'],
+      stack: '',                                  // TODO: 사용 엔진 (예: Unity)
       number: '02',
+      type: 'GAME',
+      title: 'LEGEND SWORD 100',
+      titleKr: '레전드 소드 100',
+      category: 'STEAM GAME · TEAM PROJECT',
+      year: '2026',
+      summary: '검 한 자루를 +1에서 +100까지 강화하는 로그라이트 강화 시뮬레이션 — Steam 정식 출시.',
+      role: '',                                   // TODO: 팀 내 담당 역할 (예: 기획 · 3D · 프로그래밍)
+      tags: ['STEAM', 'TEAM PROJECT', 'ROGUELITE', 'SIMULATION'],
+      // 이미지: 현재 Steam 스토어 이미지를 연결해 두었습니다.
+      // 직접 가진 이미지를 assets/images/projects/legend-sword-100/ 에 넣고 경로를 바꾸면 더 안정적입니다.
+      cover: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4330830/ae9fb2f47efbaedb8b32855f09752581f1deeb97/ss_ae9fb2f47efbaedb8b32855f09752581f1deeb97.1920x1080.jpg',
+      coverAlt: 'Legend Sword 100 게임 스크린샷',
+      thumb: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4330830/df72aa81565286608ebf00dcee6f8b6488d51acf/capsule_616x353.jpg',
+      video: '',
+
+      facts: [
+        { label: '장르', value: '로그라이트 강화 시뮬레이션' },
+        { label: '플랫폼', value: 'Steam (Windows)' },
+        { label: '출시', value: '2026년 3월 5일' },
+        { label: '개발', value: 'team swordd (팀 프로젝트)' }
+      ],
+      highlights: [
+        '대장장이가 되어 검 한 자루를 +1 → +100까지 강화하는 100단계 도전',
+        '성공할수록 확률이 낮아지고 실패하면 초기화 — 영구 성장으로 다음 도전을 강화',
+        'Steam 정식 출시 및 무료 데모 공개'
+      ],
+
+      overview:
+        '중세 대장간의 대장장이가 되어 검 한 자루를 +1부터 +100까지 강화하는 게임입니다. 강화에 성공할수록 다음 확률은 낮아지고, 실패하면 진행이 초기화됩니다. 얻은 자원으로 이후 확률을 영구히 높이며 어디까지 운을 걸지 선택하는, 로그라이트 선택과 영구 성장을 결합한 강화 시뮬레이션입니다. 팀 프로젝트로 개발해 Steam에 정식 출시했습니다.',
+      background:
+        '고전 플래시 게임 “검 키우기(Sword Enhancement)”의 중독적인 강화의 재미에서 출발해, 이를 현대적인 3D 연출과 100단계의 도전 구조로 재해석했습니다.',
+      myRole: [],                                 // TODO: { title: '담당 분야', text: '구체적으로 한 일' }
+      tools: [],                                  // TODO: 예) 'Unity', 'C#', 'Maya'
+      process: [],                                // TODO
+      result:
+        '2026년 3월 Steam에 정식 출시했으며, 무료 데모도 함께 공개되어 있습니다. 한국어 인터페이스를 지원합니다.',
+      gallery: [
+        { src: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4330830/9fa0c408953785eb9e6290a059b6fb941e48550c/header.jpg', caption: 'STEAM — 대표 이미지' },
+        { src: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4330830/ae9fb2f47efbaedb8b32855f09752581f1deeb97/ss_ae9fb2f47efbaedb8b32855f09752581f1deeb97.1920x1080.jpg', caption: 'IN-GAME — 스크린샷' }
+      ],
+      links: [
+        { label: 'Steam 스토어', url: 'https://store.steampowered.com/app/4330830', primary: true },
+        { label: '무료 데모', url: 'https://store.steampowered.com/app/4331080' }
+      ]
+    },
+    {
+      id: 'dodo',
+      badges: ['AI 웹 서비스', '배포 중'],
+      stack: 'React · TypeScript · Gemini API',
+      number: '03',
+      type: 'WEB DESIGN',
       title: 'DoDo 고민저장소',
       titleKr: '고민저장소',
       category: 'AI INTERACTIVE WEB PROJECT',
@@ -116,6 +178,7 @@ window.PORTFOLIO = {
       cover: 'assets/images/projects/dodo/dodo-home.jpg',
       coverAlt: '고민저장소 메인 화면 — 바이닐 레코드와 “혼자 품어온 고민을, 조용히 꺼내놓는 곳.” 문구',
       thumb: 'assets/images/projects/dodo/dodo-home.jpg',
+      thumbPosition: '0% 50%',   // 카드 이미지에서 보일 위치 (선택)
       video: '',
 
       facts: [
@@ -163,8 +226,62 @@ window.PORTFOLIO = {
     },
 
     {
+      id: 'press-room',
+      badges: ['총학생회 언론부', '웹 프레젠테이션'],
+      stack: 'HTML · CSS · JavaScript',
+      number: '04',
+      type: 'WEB DESIGN',
+      title: '한 권의 기록',
+      titleKr: '총학생회 언론부 소개',
+      category: '3D WEB PRESENTATION',
+      year: '2026',
+      summary: '인덕대학교 총학생회 언론부의 연말 잡지를 소개하는 3D 웹 프레젠테이션.',
+      role: 'PLANNING · WEB DESIGN · DEVELOPMENT',
+      tags: ['WEB DESIGN', 'PRESENTATION', 'EDITORIAL', '3D WEB'],
+      cover: 'assets/images/projects/press-room/thumbnail.jpg',   // 포트폴리오용 썸네일 그래픽
+      coverAlt: '한 권의 기록 — 인덕대학교 총학생회 언론부 연말 잡지 썸네일',
+      thumb: 'assets/images/projects/press-room/thumbnail.jpg',
+      video: '',
+
+      facts: [
+        { label: '분야', value: '인터랙티브 3D 웹 프레젠테이션' },
+        { label: '소속', value: '인덕대학교 총학생회 언론부' },
+        { label: '역할', value: '언론부장 · 기획 · 디자인 · 제작' },
+        { label: '구성', value: '6페이지 슬라이드 (← → 넘김)' }
+      ],
+      highlights: [
+        '언론부 연말 잡지 “ANNUAL MAGAZINE · 2026”를 소개하는 발표용 사이트',
+        '“한 해를 기록하다” — 한 권의 잡지를 넘기듯 진행되는 6페이지 구성',
+        '프리미엄 매거진 브랜드 톤의 에디토리얼 디자인'
+      ],
+
+      overview:
+        '인덕대학교 총학생회 언론부가 한 해 동안 만든 기록을 연말 잡지로 엮고, 이를 소개하기 위해 제작한 3D 웹 프레젠테이션입니다. “한 해를 기록하다”라는 메시지 아래 6페이지를 좌우로 넘기며 언론부의 활동과 잡지를 보여줍니다.',
+      background:
+        '언론부 활동과 연말 잡지를 학생들에게 소개하는 발표 자리에서, 일반 슬라이드 대신 잡지 브랜드처럼 보이는 고급스러운 웹 경험으로 전달하고자 기획했습니다.',
+      myRole: [
+        { title: '기획', text: '언론부 소개와 연말 잡지 발표 흐름을 6페이지 구성으로 설계' },
+        { title: '웹 디자인', text: '매거진 브랜드 톤의 레이아웃 · 타이포그래피 설계' },
+        { title: '구현', text: '좌우 페이지 넘김 인터랙션과 반응형 웹 구현, GitHub Pages 배포' }
+      ],
+      tools: ['HTML', 'CSS', 'JavaScript', 'GitHub Pages'],
+      process: [],                                // TODO
+      result:
+        'GitHub Pages로 배포해 발표 현장과 모바일에서 바로 열어볼 수 있는 웹 프레젠테이션으로 완성했습니다.',
+      gallery: [],                                // TODO: 페이지별 캡처 추가
+      links: [
+        { label: '사이트 바로가기', url: 'https://dudqls0296-blip.github.io/--------/', primary: true },
+        { label: 'GITHUB', url: 'https://github.com/dudqls0296-blip/--------' }
+      ]
+    },
+
+    {
       id: 'bb-project',
-      number: '03',
+      draft: true,          // 내용이 준비되면 false 로 바꾸면 카드가 나타납니다
+      badges: [],
+      stack: '',
+      number: '05',
+      type: 'WEB DESIGN',
       title: 'BB PROJECT',
       titleKr: '',
       category: 'DIGITAL PROJECT / WEB EXPERIENCE',
@@ -193,7 +310,7 @@ window.PORTFOLIO = {
      CREATIVE ARCHIVE
      - category: '3d' | 'uiux' | 'graphic' | 'web'
      - size: 'wide' (가로로 큰 칸) | 'tall' (세로로 긴 칸) | 'std' (기본)
-     - image 가 비어 있으면 플레이스홀더로 표시됩니다.
+     - image 가 비어 있는 항목은 표시되지 않습니다. 해당 분류에 작품이 없으면 필터 버튼도 숨겨집니다.
      --------------------------------------------------------------------- */
   archive: [
     { title: 'THE WANDERER', category: '3d', size: 'wide', image: 'assets/images/projects/ashen-throne/wanderer.jpg', desc: 'ASHEN THRONE 주인공 방랑 기사 3D 모델 렌더.' },
@@ -203,9 +320,7 @@ window.PORTFOLIO = {
     { title: 'GOMIN ARCHIVE — HOME', category: 'web', size: 'wide', image: 'assets/images/projects/dodo/dodo-home.jpg', desc: 'DoDo 고민저장소 메인 화면. 바이닐과 서재 무드의 웹 아이덴티티.' },
     { title: 'GOMIN ARCHIVE — WRITE', category: 'uiux', size: 'std', image: 'assets/images/projects/dodo/dodo-write.jpg', desc: '고민 카테고리 선택 화면 UI.' },
     { title: 'IRON GREATSWORD', category: '3d', size: 'std', image: 'assets/images/projects/ashen-throne/sword-iron-greatsword.jpg', desc: '주인공의 철제 대검 3D 에셋.' },
-    { title: 'WEB PRESENTATION', category: 'web', size: 'std', image: 'assets/images/projects/dodo/dodo-present.jpg', desc: '고민저장소 서비스 소개용 웹 발표 화면.' },
-    { title: 'GRAPHIC WORK 01', category: 'graphic', size: 'tall', image: '', desc: '그래픽 작업물을 추가하세요. (assets/images/archive/)' },
-    { title: 'GRAPHIC WORK 02', category: 'graphic', size: 'std', image: '', desc: '그래픽 작업물을 추가하세요. (assets/images/archive/)' }
+    { title: 'WEB PRESENTATION', category: 'web', size: 'std', image: 'assets/images/projects/dodo/dodo-present.jpg', desc: '고민저장소 서비스 소개용 웹 발표 화면.' }
   ],
 
   /* ---------------------------------------------------------------------
@@ -237,8 +352,8 @@ window.PORTFOLIO = {
     {
       group: 'WEB',
       tools: ['HTML', 'CSS', 'JavaScript'],
-      uses: ['게임 공식 프로모션 웹사이트', '인터랙티브 웹 발표 자료', 'AI 연동 웹 서비스 구현'],
-      projects: ['ashen-throne', 'dodo']
+      uses: ['게임 공식 프로모션 웹사이트', '언론부 소개 3D 웹 프레젠테이션', 'AI 연동 웹 서비스 구현'],
+      projects: ['ashen-throne', 'dodo', 'press-room']
     },
     {
       group: 'AI & CREATIVE',

@@ -6,11 +6,14 @@
 (function () {
   'use strict';
   var UI = window.UI, D = UI.data, esc = UI.esc;
-  var TODO = '<p class="pd-empty mono">TO BE ADDED — js/data.js 에서 입력하세요</p>';
+  var TODO = null;  // 내용이 비어 있는 블록은 표시하지 않음
 
+  var blockNo = 0;
   function block(no, label, body) {
+    if (!body) return '';                       // 비어 있는 항목은 건너뜀
+    blockNo++;
     return '<section class="pd-block reveal">' +
-      '<h2 class="pd-block__label mono"><b>' + no + '</b>' + label + '</h2>' +
+      '<h2 class="pd-block__label"><b>' + String(blockNo).padStart(2, '0') + '</b>' + label + '</h2>' +
       '<div class="pd-block__body">' + body + '</div>' +
     '</section>';
   }
@@ -29,7 +32,7 @@
       if (ogi) ogi.setAttribute('content', new URL(p.cover, location.href).href);
     }
 
-    var html = '';
+    var html = ''; blockNo = 0;
 
     /* 1. HERO — 제목 · 바로가기 버튼 · 한눈에 보기 · 대표 이미지 */
     var links = (p.links || []).filter(function (l) { return l.url; });
@@ -45,9 +48,9 @@
     var glance = (facts.length || hl.length)
       ? '<div class="pd-glance">' +
           (facts.length ? '<dl class="pd-facts">' + facts.map(function (f) {
-            return '<div><dt class="mono">' + esc(f.label) + '</dt><dd>' + esc(f.value) + '</dd></div>';
+            return '<div><dt>' + esc(f.label) + '</dt><dd>' + esc(f.value) + '</dd></div>';
           }).join('') + '</dl>' : '') +
-          (hl.length ? '<div class="pd-highlights"><p class="mono">KEY POINTS · 핵심</p><ol>' + hl.map(function (h, i) {
+          (hl.length ? '<div class="pd-highlights"><p>핵심 포인트</p><ol>' + hl.map(function (h, i) {
             return '<li><span class="mono">0' + (i + 1) + '</span>' + esc(h) + '</li>';
           }).join('') + '</ol></div>' : '') +
         '</div>'
@@ -55,36 +58,36 @@
 
     html +=
       '<section class="pd-hero">' +
-        '<a class="pd-back mono" href="index.html#works">← BACK TO WORKS</a>' +
-        '<div class="pd-meta mono"><span>PROJECT ' + esc(p.number) + '</span><span>' + esc(p.category) + '</span>' +
-          (p.year ? '<span>' + esc(p.year) + '</span>' : '') + '</div>' +
+        '<a class="pd-back" href="index.html#works">← 전체 작업</a>' +
+        '<div class="pd-meta">' + (p.badges || []).map(function (b) { return '<span>' + esc(b) + '</span>'; }).join('') +
+          '<span>' + esc(p.category) + '</span>' + (p.year ? '<span>' + esc(p.year) + '</span>' : '') + '</div>' +
         '<h1 class="pd-title" data-fit>' + esc(p.title) + '</h1>' +
         '<p class="pd-summary">' + (p.titleKr && p.titleKr !== p.title ? '<b>' + esc(p.titleKr) + '</b> — ' : '') + esc(p.summary) + '</p>' +
         (actions ? '<div class="pd-actions">' + actions + '</div>' : '') +
         glance +
-        '<figure class="pd-cover">' + UI.media(p.cover, p.coverAlt, { eager: true, w: 1920, h: 1080, label: 'PROJECT COVER IMAGE', path: 'assets/images/projects/' + p.id + '/cover.jpg' }) + '</figure>' +
+        '<figure class="pd-cover">' + (p.cover ? UI.media(p.cover, p.coverAlt, { eager: true }) : UI.typeCover(p)) + '</figure>' +
       '</section>';
 
     /* 2. OVERVIEW */
-    html += block('01', 'OVERVIEW · 개요', p.overview ? '<p class="pd-lead">' + esc(p.overview) + '</p>' : TODO);
+    html += block('01', '개요', p.overview ? '<p class="pd-lead">' + esc(p.overview) + '</p>' : TODO);
 
     /* 3. BACKGROUND */
-    html += block('02', 'BACKGROUND · 기획 배경', p.background ? '<p class="pd-text">' + esc(p.background) + '</p>' : TODO);
+    html += block('02', '기획 배경', p.background ? '<p class="pd-text">' + esc(p.background) + '</p>' : TODO);
 
     /* 4. MY ROLE */
-    html += block('03', 'MY ROLE · 담당 역할', (p.myRole && p.myRole.length)
+    html += block('03', '담당 역할', (p.myRole && p.myRole.length)
       ? '<ul class="pd-roles">' + p.myRole.map(function (r) {
           return '<li><strong>' + esc(r.title) + '</strong><p>' + esc(r.text) + '</p></li>';
         }).join('') + '</ul>'
       : TODO);
 
     /* 5. TOOLS */
-    html += block('04', 'TOOLS · 사용 도구', (p.tools && p.tools.length)
+    html += block('04', '사용 도구', (p.tools && p.tools.length)
       ? '<ul class="pd-tools">' + p.tools.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>'
       : TODO);
 
     /* 6. PROCESS */
-    html += block('05', 'PROCESS · 제작 과정', (p.process && p.process.length)
+    html += block('05', '제작 과정', (p.process && p.process.length)
       ? '<ol class="pd-process">' + p.process.map(function (s) {
           return '<li><span class="mono">' + esc(s.step) + '</span><strong>' + esc(s.title) + '</strong><p>' + esc(s.text) + '</p></li>';
         }).join('') + '</ol>'
@@ -105,7 +108,7 @@
     /* video */
     if (p.video) {
       html += '<section class="pd-video reveal" id="trailer" aria-label="영상">' +
-        '<p class="mono" style="color:var(--text-2);margin-bottom:18px">TRAILER</p>' +
+        '<span class="label">트레일러</span>' +
         '<video controls preload="none" playsinline' + (p.videoPoster ? ' poster="' + esc(p.videoPoster) + '"' : '') + '>' +
           '<source src="' + esc(p.video) + '" type="video/mp4">' +
         '</video>' +
@@ -113,10 +116,10 @@
     }
 
     /* 7. RESULT */
-    html += block('06', 'RESULT · 결과', p.result ? '<p class="pd-lead">' + esc(p.result) + '</p>' : TODO);
+    html += block('06', '결과', p.result ? '<p class="pd-lead">' + esc(p.result) + '</p>' : TODO);
 
     /* 8. LINKS */
-    html += block('07', 'LINK · 바로가기', (p.links && p.links.length)
+    html += block('07', '바로가기', (p.links && p.links.length)
       ? '<div class="pd-links">' + p.links.map(function (l) {
           return l.url
             ? '<a href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + esc(l.label) + '<span>↗</span></a>'
@@ -127,7 +130,7 @@
     /* next */
     if (next && next !== p) {
       html += '<a class="pd-next reveal" href="project.html?id=' + esc(next.id) + '">' +
-        '<span class="mono">NEXT PROJECT — ' + esc(next.number) + '</span><strong>' + esc(next.title) + ' →</strong></a>';
+        '<span class="mono">다음 작업</span><strong>' + esc(next.title) + ' →</strong></a>';
     }
 
     document.getElementById('main').innerHTML = html;
@@ -146,7 +149,7 @@
   function renderNotFound() {
     document.getElementById('main').innerHTML =
       '<section class="pd-hero" style="min-height:70vh">' +
-        '<a class="pd-back mono" href="index.html#works">← BACK TO WORKS</a>' +
+        '<a class="pd-back" href="index.html#works">← 전체 작업</a>' +
         '<h1 class="pd-title">NOT FOUND.<small>요청한 프로젝트를 찾을 수 없습니다.</small></h1>' +
       '</section>';
   }

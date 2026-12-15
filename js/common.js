@@ -28,7 +28,16 @@
       (opts.path ? '<small class="mono">' + UI.esc(opts.path) + '</small>' : '') + '</div>';
   };
 
+  /** 이미지가 없을 때: 가짜 이미지 대신 제목을 크게 쓴 타이포 카드 */
+  UI.typeCover = function (p) {
+    return '<div class="type-cover"><span class="type-cover__kicker">' + UI.esc(p.category || '') + '</span>' +
+      '<strong>' + UI.esc(p.title) + '</strong>' +
+      (p.titleKr && p.titleKr !== p.title ? '<span class="type-cover__kr">' + UI.esc(p.titleKr) + '</span>' : '') + '</div>';
+  };
+
   UI.data = window.PORTFOLIO || { projects: [], archive: [], experience: [], skills: [], contact: {} };
+  // 준비 중(draft) 작품은 사이트 어디에도 표시하지 않음
+  UI.data.projects = (UI.data.projects || []).filter(function (p) { return !p.draft; });
 
   UI.projectById = function (id) {
     for (var i = 0; i < UI.data.projects.length; i++) {

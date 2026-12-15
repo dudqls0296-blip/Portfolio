@@ -12,7 +12,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..900&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -20,16 +20,14 @@
   <a class="skip-link" href="#main">본문 바로가기</a>
 
   <header class="nav" id="nav">
-    <a class="nav__brand" href="index.html" aria-label="KIM YOUNGBIN 홈">KIM YOUNGBIN</a>
+    <a class="nav__brand" href="index.html" aria-label="김영빈 홈">KIM YOUNGBIN</a>
     <nav class="nav__menu" id="navMenu" aria-label="주요 메뉴">
       <ul>
-        <li><a href="index.html#home"><span class="nav__idx">00</span>HOME</a></li>
-        <li><a href="index.html#about"><span class="nav__idx">01</span>ABOUT</a></li>
-        <li><a href="index.html#works" class="is-active" aria-current="true"><span class="nav__idx">02</span>WORKS</a></li>
-        <li><a href="index.html#creative"><span class="nav__idx">03</span>CREATIVE</a></li>
-        <li><a href="index.html#experience"><span class="nav__idx">04</span>EXPERIENCE</a></li>
-        <li><a href="index.html#skills"><span class="nav__idx">05</span>SKILLS</a></li>
-        <li><a href="index.html#contact"><span class="nav__idx">06</span>CONTACT</a></li>
+        <li><a href="index.html#works" class="is-active" aria-current="true">작업<span>Works</span></a></li>
+        <li><a href="index.html#about">소개<span>About</span></a></li>
+        <li><a href="index.html#experience">경력<span>Experience</span></a></li>
+        <li><a href="index.html#skills">역량<span>Skills</span></a></li>
+        <li><a href="index.html#contact" class="nav__cta">연락하기</a></li>
       </ul>
     </nav>
     <button class="nav__toggle" id="navToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navMenu">
@@ -38,17 +36,19 @@
   </header>
 
   <!-- js/project.js 가 ?id= 값에 맞는 프로젝트를 data.js 에서 찾아 렌더링합니다 -->
-  <main id="main"></main>
+  <main id="main" class="wrap"></main>
 
-  <footer class="footer mono">
-    <span>© 2026 KIM YOUNGBIN. ALL RIGHTS RESERVED.</span>
-    <a href="index.html#works">← ALL WORKS</a>
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <span>© 2026 KIM YOUNGBIN. ALL RIGHTS RESERVED.</span>
+      <a href="index.html#works">← 전체 작업 보기</a>
+    </div>
   </footer>
 
-  <button class="to-top mono" id="toTop" aria-label="맨 위로">TOP ↑</button>
+  <button class="to-top" id="toTop" aria-label="맨 위로">↑</button>
 
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기" hidden>
-    <button class="lightbox__close mono" data-lb="close" aria-label="닫기">CLOSE ✕</button>
+    <button class="lightbox__close" data-lb="close" aria-label="닫기">닫기 ✕</button>
     <button class="lightbox__nav lightbox__nav--prev" data-lb="prev" aria-label="이전 이미지">←</button>
     <figure class="lightbox__figure">
       <div class="lightbox__media"><img id="lbImg" alt=""></div>

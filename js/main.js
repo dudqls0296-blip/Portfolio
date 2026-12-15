@@ -5,151 +5,170 @@
   'use strict';
   var UI = window.UI, D = UI.data, esc = UI.esc;
 
-  var CAT_LABEL = { '3d': '3D', uiux: 'UI / UX', graphic: 'GRAPHIC', web: 'WEB' };
+  /* 이미지가 없을 때: 가짜 이미지 대신 제목을 크게 쓴 타이포 카드 */
+  function cardMedia(p, src, alt) {
+    if (src) {
+      // 이미지를 불러오지 못하면(외부 링크 변경 등) 아래의 타이포 카드가 대신 보임
+      return UI.typeCover(p) +
+        '<img src="' + esc(src) + '" alt="' + esc(alt || '') + '" loading="lazy" decoding="async" onerror="this.remove()"' +
+        (p.thumbPosition ? ' style="object-position:' + esc(p.thumbPosition) + '"' : '') + '>';
+    }
+    return UI.typeCover(p);
+  }
+  UI.cardMedia = cardMedia;
 
-  /* ---------- SELECTED WORKS ---------- */
+  /* ---------- HERO STATS ---------- */
+  function renderStats() {
+    var el = document.getElementById('heroStats');
+    if (!el) return;
+    var games = D.projects.filter(function (p) { return p.type === 'GAME'; }).length;
+    var shipped = D.projects.filter(function (p) { return (p.badges || []).join(' ').indexOf('Steam') > -1; }).length;
+    var stats = [
+      { n: String(D.projects.length).padStart(2, '0'), t: 'Projects' },
+      { n: String(games).padStart(2, '0'), t: 'Games' }
+    ];
+    if (shipped) stats.push({ n: String(shipped).padStart(2, '0'), t: 'Steam 출시' });
+    stats.push({ n: 'Unity · Web', t: 'Main Tools', wide: true });
+    el.innerHTML = stats.map(function (s) {
+      return '<li' + (s.wide ? ' class="is-wide"' : '') + '><strong>' + esc(s.n) + '</strong><span>' + esc(s.t) + '</span></li>';
+    }).join('');
+  }
+
+  /* ---------- WORKS — 카드 그리드 + 필터 ---------- */
   function renderWorks() {
     var list = document.getElementById('worksList');
     if (!list) return;
-    var featured = D.projects.filter(function (p) { return p.featured; });
-    var rest = D.projects.filter(function (p) { return !p.featured; });
-    var html = '';
 
-    featured.forEach(function (p) {
-      html +=
-        '<article class="work work--featured reveal">' +
-          '<a href="project.html?id=' + esc(p.id) + '" aria-label="' + esc(p.title) + ' 프로젝트 자세히 보기">' +
-            '<div class="work__media">' +
-              UI.media(p.cover, p.coverAlt, { w: 1920, h: 1080, path: 'assets/images/projects/' + p.id + '/' }) +
-              '<div class="work__overlay">' +
-                '<h3 class="work__bigtitle" data-fit><small>PROJECT ' + esc(p.number) + ' — ' + esc(p.category) + '</small>' + esc(p.title) + '</h3>' +
-                '<span class="mono" style="color:var(--accent)">VIEW CASE <span class="work__arrow">→</span></span>' +
-              '</div>' +
-              '<span class="work__cursor mono">VIEW</span>' +
-            '</div>' +
-          '</a>' +
-          '<dl class="work__info">' +
-            '<div class="work__spec work__spec--wide"><dt class="mono">OVERVIEW</dt><dd>' + esc(p.summary) + (p.titleKr ? ' — ' + esc(p.titleKr) : '') + '</dd></div>' +
-            '<div class="work__spec"><dt class="mono">ROLE</dt><dd>' + esc(p.role || '—') + '</dd></div>' +
-            '<div class="work__spec"><dt class="mono">YEAR</dt><dd>' + esc(p.year || '—') + '</dd></div>' +
-            '<div class="work__spec work__spec--wide" style="grid-column:1/-1"><dt class="mono">SCOPE</dt><dd><ul class="work__tags">' +
-              (p.tags || []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') +
-            '</ul></dd></div>' +
-          '</dl>' +
-          '<div class="work__actions">' +
-            '<a class="btn btn--primary" href="project.html?id=' + esc(p.id) + '">프로젝트 설명 보기 <span aria-hidden="true">→</span></a>' +
-            (p.links || []).filter(function (l) { return l.url; }).slice(0, 1).map(function (l) {
-              return '<a class="btn" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + esc(l.label) + ' <span aria-hidden="true">↗</span></a>';
-            }).join('') +
+    list.innerHTML = D.projects.map(function (p, i) {
+      var badges = (p.badges || []).map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('');
+      return '<article class="card reveal" style="--d:' + (i % 2 * 0.08) + 's" data-type="' + esc(p.type || '') + '">' +
+        '<button class="card__hit" data-work="' + esc(p.id) + '" aria-haspopup="dialog" aria-label="' + esc(p.title) + ' 요약 보기">' +
+          '<div class="card__media">' +
+            cardMedia(p, p.thumb || p.cover, p.coverAlt) +
+            (badges ? '<ul class="card__badges">' + badges + '</ul>' : '') +
+            '<span class="card__more">자세히 보기 +</span>' +
           '</div>' +
-        '</article>';
-    });
-
-    rest.forEach(function (p, i) {
-      var variant = i % 2 === 0 ? 'work--a' : 'work--b';
-      html +=
-        '<article class="work ' + variant + ' reveal">' +
-          '<a href="project.html?id=' + esc(p.id) + '">' +
-            '<div class="work__media">' +
-              UI.media(p.cover, p.coverAlt, { w: 1440, h: 900, label: p.title + ' — COVER', path: 'assets/images/projects/' + p.id + '/cover.jpg' }) +
-              '<span class="work__cursor mono">VIEW</span>' +
+          '<div class="card__body">' +
+            '<div class="card__row">' +
+              '<h3 class="card__title">' + esc(p.title) + '</h3>' +
+              '<span class="card__year">' + esc(p.year || '') + '</span>' +
             '</div>' +
-            '<div class="work__info">' +
-              '<span class="work__no mono">' + esc(p.number) + '</span>' +
-              '<h3 class="work__title">' + esc(p.title) + ' <span class="work__arrow">→</span></h3>' +
-              '<span class="work__cat mono">' + esc(p.category) + (p.year ? ' · ' + esc(p.year) : '') + '</span>' +
-              '<p class="work__summary">' + esc(p.summary) + '</p>' +
-            '</div>' +
-          '</a>' +
-        '</article>';
-    });
-
-    list.innerHTML = html;
-    var count = document.getElementById('worksCount');
-    if (count) count.textContent = String(D.projects.length).padStart(2, '0');
-  }
-
-  /* ---------- CREATIVE ARCHIVE ---------- */
-  function renderArchive() {
-    var grid = document.getElementById('archiveGrid');
-    if (!grid) return;
-
-    grid.innerHTML = D.archive.map(function (a, i) {
-      var size = a.size === 'wide' ? ' tile--wide' : a.size === 'tall' ? ' tile--tall' : '';
-      return '<button class="tile' + size + '" data-cat="' + esc(a.category) + '" data-index="' + i + '"' +
-        (a.image ? '' : ' disabled') + ' aria-label="' + esc(a.title) + (a.image ? ' 크게 보기' : ' (이미지 준비 중)') + '">' +
-          UI.media(a.image, a.title, { label: 'PLACEHOLDER — ' + (CAT_LABEL[a.category] || ''), path: 'assets/images/archive/' }) +
-          '<span class="tile__cap"><strong>' + esc(a.title) + '</strong><span class="mono">' + esc(CAT_LABEL[a.category] || '') + '</span></span>' +
-        '</button>';
+            '<p class="card__summary">' + esc(p.summary) + '</p>' +
+            '<p class="card__meta">' + esc(p.category) + (p.stack ? '<i></i>' + esc(p.stack) : '') + '</p>' +
+          '</div>' +
+        '</button>' +
+      '</article>';
     }).join('');
 
-    // counts
-    document.querySelectorAll('.filter').forEach(function (b) {
-      var f = b.getAttribute('data-filter');
-      var n = f === 'all' ? D.archive.length : D.archive.filter(function (a) { return a.category === f; }).length;
-      b.querySelector('sup').textContent = String(n).padStart(2, '0');
-    });
-
-    var current = 'all';
-    var visible = function () {
-      return D.archive
-        .map(function (a, i) { return { src: a.image, title: a.title, desc: a.desc, i: i, cat: a.category }; })
-        .filter(function (x) { return current === 'all' || x.cat === current; });
-    };
-
-    document.querySelector('.filters').addEventListener('click', function (e) {
-      var btn = e.target.closest('.filter');
-      if (!btn || btn.classList.contains('is-active')) return;
-      current = btn.getAttribute('data-filter');
-      document.querySelectorAll('.filter').forEach(function (b) {
-        var on = b === btn;
-        b.classList.toggle('is-active', on);
-        b.setAttribute('aria-selected', String(on));
-      });
-      var tiles = grid.querySelectorAll('.tile');
-      tiles.forEach(function (t) {
-        var show = current === 'all' || t.getAttribute('data-cat') === current;
-        t.classList.toggle('is-hidden', !show);
-        if (show) t.classList.add('is-entering');
-      });
-      requestAnimationFrame(function () {
-        requestAnimationFrame(function () {
-          var k = 0;
-          tiles.forEach(function (t) {
-            if (!t.classList.contains('is-hidden')) {
-              t.style.transitionDelay = (k++ * 0.05) + 's';
-              t.classList.remove('is-entering');
-            }
+    /* filters (type 값에서 자동 생성) */
+    var fwrap = document.getElementById('workFilters');
+    var types = [];
+    D.projects.forEach(function (p) { if (p.type && types.indexOf(p.type) < 0) types.push(p.type); });
+    if (fwrap) {
+      if (types.length < 2) { fwrap.remove(); }
+      else {
+        fwrap.innerHTML = ['ALL'].concat(types).map(function (t, i) {
+          var n = t === 'ALL' ? D.projects.length : D.projects.filter(function (p) { return p.type === t; }).length;
+          return '<button class="filter' + (i === 0 ? ' is-active' : '') + '" data-wf="' + esc(t) + '" role="tab" aria-selected="' + (i === 0) + '">' +
+            (t === 'ALL' ? '전체' : esc(t)) + ' <sup>' + n + '</sup></button>';
+        }).join('');
+        fwrap.addEventListener('click', function (e) {
+          var btn = e.target.closest('.filter');
+          if (!btn) return;
+          var t = btn.getAttribute('data-wf');
+          fwrap.querySelectorAll('.filter').forEach(function (b) {
+            b.classList.toggle('is-active', b === btn); b.setAttribute('aria-selected', String(b === btn));
           });
-          setTimeout(function () { tiles.forEach(function (t) { t.style.transitionDelay = ''; }); }, 900);
+          list.querySelectorAll('.card').forEach(function (c) {
+            c.classList.toggle('is-hidden', t !== 'ALL' && c.getAttribute('data-type') !== t);
+          });
         });
-      });
-    });
+      }
+    }
 
-    grid.addEventListener('click', function (e) {
-      var tile = e.target.closest('.tile');
-      if (!tile || tile.disabled) return;
-      var idx = Number(tile.getAttribute('data-index'));
-      var list = visible().filter(function (x) { return x.src; });
-      var start = 0;
-      list.forEach(function (x, k) { if (x.i === idx) start = k; });
-      UI.Lightbox.open(list, start);
+    list.addEventListener('click', function (e) {
+      var hit = e.target.closest('[data-work]');
+      if (hit) QuickView.open(hit.getAttribute('data-work'), hit);
     });
   }
+
+  /* ---------- QUICK VIEW 패널 ---------- */
+  var QuickView = (function () {
+    var root, body, panel, last = null;
+
+    function html(p) {
+      var links = (p.links || []).filter(function (l) { return l.url; });
+      var facts = (p.facts || []).filter(function (f) { return f.value; });
+      var hl = (p.highlights || []).filter(Boolean);
+      var btns = links.map(function (l, i) {
+        return '<a class="btn' + ((l.primary || i === 0) ? ' btn--primary' : '') + '" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + esc(l.label) + ' <span aria-hidden="true">↗</span></a>';
+      }).join('');
+      return '<figure class="qv__cover">' + cardMedia(p, p.cover || p.thumb, p.coverAlt) + '</figure>' +
+        '<div class="qv__content">' +
+          '<ul class="qv__badges">' + (p.badges || []).map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>' +
+          '<h2 class="qv__title" id="qvTitle">' + esc(p.title) + '</h2>' +
+          '<p class="qv__kr">' + (p.titleKr && p.titleKr !== p.title ? esc(p.titleKr) + ' · ' : '') + esc(p.category) + (p.year ? ' · ' + esc(p.year) : '') + '</p>' +
+          '<div class="qv__actions">' + btns +
+            '<a class="btn' + (btns ? '' : ' btn--primary') + '" href="project.html?id=' + esc(p.id) + '">상세 페이지 <span aria-hidden="true">→</span></a>' +
+          '</div>' +
+          '<p class="qv__summary">' + esc(p.overview || p.summary) + '</p>' +
+          (facts.length ? '<dl class="qv__facts">' + facts.map(function (f) {
+            return '<div><dt>' + esc(f.label) + '</dt><dd>' + esc(f.value) + '</dd></div>';
+          }).join('') + '</dl>' : '') +
+          (hl.length ? '<h3 class="label">핵심 포인트</h3><ul class="qv__hl">' + hl.map(function (h) { return '<li>' + esc(h) + '</li>'; }).join('') + '</ul>' : '') +
+        '</div>';
+    }
+    function open(id, from) {
+      var p = UI.projectById(id);
+      if (!p || !root) return;
+      last = from || document.activeElement;
+      body.innerHTML = html(p);
+      panel.scrollTop = 0;
+      root.hidden = false;
+      document.body.classList.add('is-locked');
+      requestAnimationFrame(function () { root.classList.add('is-open'); panel.focus(); });
+      history.replaceState(null, '', '#work=' + id);
+    }
+    function close() {
+      if (!root || root.hidden) return;
+      root.classList.remove('is-open');
+      document.body.classList.remove('is-locked');
+      setTimeout(function () { root.hidden = true; }, 400);
+      history.replaceState(null, '', location.pathname + location.search + '#works');
+      if (last) last.focus({ preventScroll: true });
+    }
+    function init() {
+      root = document.getElementById('quickView');
+      if (!root) return;
+      body = document.getElementById('qvBody');
+      panel = root.querySelector('.qv__panel');
+      root.addEventListener('click', function (e) { if (e.target.closest('[data-qv="close"]')) close(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+      var m = location.hash.match(/^#work=([\w-]+)/);
+      if (m) setTimeout(function () {
+        document.getElementById('works').scrollIntoView();
+        open(m[1]);
+      }, 300);
+    }
+    return { init: init, open: open };
+  })();
 
   /* ---------- EXPERIENCE ---------- */
   function renderTimeline() {
     var el = document.getElementById('timeline');
     if (!el) return;
+    var anyYear = D.experience.some(function (x) { return x.year; });
+    el.classList.toggle('no-years', !anyYear);
     el.innerHTML = D.experience.map(function (x, i) {
       var ach = (x.achievements || []).filter(Boolean);
-      return '<li class="timeline__item reveal" style="--d:' + (i * 0.06) + 's">' +
-        '<span class="timeline__year mono' + (x.year ? '' : ' is-empty') + '">' + esc(x.year || 'YYYY — YYYY') + '</span>' +
-        '<h3 class="timeline__title">' + esc(x.title) + (x.org ? '<span class="timeline__org">' + esc(x.org) + '</span>' : '') + '</h3>' +
+      return '<li class="timeline__item reveal" style="--d:' + (i * 0.05) + 's">' +
+        '<span class="timeline__year">' + esc(x.year || '') + '</span>' +
+        '<div class="timeline__main">' +
+          '<h3 class="timeline__title">' + esc(x.title) + '</h3>' +
+          (x.org ? '<p class="timeline__org">' + esc(x.org) + '</p>' : '') +
+        '</div>' +
         '<div class="timeline__body"><p>' + esc(x.desc) + '</p>' +
-          (ach.length
-            ? '<ul>' + ach.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul>'
-            : '<p class="timeline__todo mono">ACHIEVEMENTS — TO BE ADDED</p>') +
+          (ach.length ? '<ul>' + ach.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul>' : '') +
         '</div>' +
       '</li>';
     }).join('');
@@ -162,16 +181,21 @@
     el.innerHTML = D.skills.map(function (s, i) {
       var projects = (s.projects || []).map(function (id) {
         var p = UI.projectById(id);
-        return p ? '<a class="mono" href="project.html?id=' + esc(id) + '">' + esc(p.title) + '</a>' : '';
+        return p ? '<a href="#work=' + esc(id) + '" data-open="' + esc(id) + '">' + esc(p.title) + '</a>' : '';
       }).join('');
-      return '<article class="skill reveal" style="--d:' + (i * 0.08) + 's">' +
-        '<span class="skill__no mono">0' + (i + 1) + '</span>' +
+      return '<article class="skill reveal" style="--d:' + (i * 0.06) + 's">' +
         '<h3 class="skill__group">' + esc(s.group) + '</h3>' +
-        '<ul class="skill__tools">' + s.tools.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
+        '<ul class="chips skill__tools">' + s.tools.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
         '<ul class="skill__uses">' + s.uses.map(function (u) { return '<li>' + esc(u) + '</li>'; }).join('') + '</ul>' +
-        (projects ? '<div class="skill__projects"><span class="mono" style="color:var(--text-2)">USED IN</span>' + projects + '</div>' : '') +
+        (projects ? '<p class="skill__projects"><span>활용 작품</span>' + projects + '</p>' : '') +
       '</article>';
     }).join('');
+    el.addEventListener('click', function (e) {
+      var a = e.target.closest('[data-open]');
+      if (!a) return;
+      e.preventDefault();
+      QuickView.open(a.getAttribute('data-open'), a);
+    });
   }
 
   /* ---------- CONTACT ---------- */
@@ -179,30 +203,34 @@
     var el = document.getElementById('contactGrid');
     if (!el) return;
     var c = D.contact || {};
-    var link = function (label, url) {
-      return url
-        ? '<li><a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + '<span>↗</span></a></li>'
-        : '<li><span>' + esc(label) + '<span class="mono">TBA</span></span></li>';
-    };
-    el.innerHTML =
-      '<div class="contact__block contact__block--email reveal">' +
-        '<span class="mono">EMAIL</span>' +
-        (c.email
-          ? '<a class="contact__email" href="mailto:' + esc(c.email) + '">' + esc(c.email) + ' <span>↗</span></a>'
-          : '<span class="contact__email is-todo">your.email@example.com</span>') +
-      '</div>' +
-      '<div class="contact__block reveal" style="--d:.08s"><span class="mono">SOCIAL</span><ul class="contact__links">' +
-        (c.socials || []).map(function (s) { return link(s.label, s.url); }).join('') +
-      '</ul></div>' +
-      '<div class="contact__block reveal" style="--d:.16s"><span class="mono">' + esc(c.name || 'KIM YOUNGBIN') + '</span><ul class="contact__links">' +
-        link(c.portfolio ? c.portfolio.label : 'PORTFOLIO PDF', c.portfolio ? c.portfolio.url : '') +
-        D.projects.filter(function (p) { return p.links && p.links[0]; }).map(function (p) { return link(p.title, p.links[0].url); }).join('') +
-      '</ul></div>';
+    var socials = (c.socials || []).filter(function (s) { return s.url; });
+    var html = '';
+    html += '<div class="contact__card">' +
+      '<span class="label">이메일</span>' +
+      (c.email
+        ? '<a class="contact__email" href="mailto:' + esc(c.email) + '">' + esc(c.email) + '</a>'
+        : '<span class="contact__email is-todo">이메일 준비 중</span>') +
+    '</div>';
+    if (socials.length) {
+      html += '<div class="contact__card"><span class="label">채널</span><ul class="contact__links">' +
+        socials.map(function (s) {
+          return '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.label) + ' <span aria-hidden="true">↗</span></a></li>';
+        }).join('') + '</ul></div>';
+    }
+    var live = D.projects.filter(function (p) { return p.links && p.links[0] && p.links[0].url; });
+    if (live.length) {
+      html += '<div class="contact__card"><span class="label">바로 보기</span><ul class="contact__links">' +
+        live.map(function (p) {
+          return '<li><a href="' + esc(p.links[0].url) + '" target="_blank" rel="noopener noreferrer">' + esc(p.title) + ' <span aria-hidden="true">↗</span></a></li>';
+        }).join('') + '</ul></div>';
+    }
+    el.innerHTML = html;
   }
 
   document.addEventListener('DOMContentLoaded', function () {
+    renderStats();
     renderWorks();
-    renderArchive();
+    QuickView.init();
     renderTimeline();
     renderSkills();
     renderContact();
